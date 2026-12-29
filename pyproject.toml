@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "co2-capture-agent"
+version = "0.1.0"
+description = "Autonomous publication-grade AI molecular discovery agent for physical CO2 capture"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "rdkit>=2024.03.1",
+    "numpy>=1.26.0",
+    "scipy>=1.13.0",
+    "scikit-learn>=1.5.0",
+    "pandas>=2.2.0",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.5.0",
+    "python-dotenv>=1.0.1",
+    "pyyaml>=6.0.2",
+    "typer>=0.12.0",
+    "rich>=13.8.0",
+    "httpx>=0.27.0",
+    "jinja2>=3.1.4",
+]
+
+[project.optional-dependencies]
+llm = [
+    "anthropic>=0.40.0",
+    "openai>=1.55.0",
+    "google-genai>=1.0.0",
+]
+thermo = [
+    "opencosmorspy>=0.1.5",
+    "thermo>=0.4.0",
+    "chemicals>=1.3.0",
+]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.7.0",
+]
+
+[project.scripts]
+co2-agent = "backend.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["backend*", "benchmarks*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
+markers = [
+    "tier1: real GFN2-xTB / CREST physics tests (requires WSL2 conda env)",
+    "tier2: real ORCA 6 / openCOSMO-RS / Psi4 SAPT0 physics tests (requires WSL2 + ORCA)",
+    "tier2b: real OpenMM / OpenFF / Packmol MD tests (requires WSL2 conda env)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

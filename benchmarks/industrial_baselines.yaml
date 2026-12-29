@@ -1,0 +1,125 @@
+# ==============================================================================
+# Experimental Literature Baselines for Physical CO2 Capture Calibration
+# Used both to validate ORCA/openCOSMO-RS/Psi4 parity and to seed Iteration 0
+# of autonomous campaigns for direct apples-to-apples comparison.
+#
+# Literature notes (298.15 K infinite-dilution Henry's constants H_CO2 in bar,
+# mole-fraction basis x_CO2 = P_CO2 / H_CO2; lower H_CO2 = higher CO2 solubility):
+# - Selexol (DEPG) / Diglyme / DME oligomers: classic glycol ether physical solvents
+# - Propylene carbonate (Fluor Solvent process): high selectivity, low vapor pressure
+# - Sulfolane (Sulfinol physical component): robust cyclic sulfone
+# - NMP (Purisol process): high CO2 capacity, low volatility
+# - Methanol (Rectisol process): cryogenic benchmark, high volatility at 298 K
+# - Dimethyl carbonate (DMC): benchmark linear organic carbonate
+# ==============================================================================
+
+baselines:
+  - name: "Propylene Carbonate (Fluor Solvent)"
+    short_name: "PC"
+    smiles: "CC1COC(=O)O1"
+    chemical_class: "cyclic_carbonate"
+    regimes: ["liquid_solvent", "host_guest"]
+    experimental:
+      h_co2_298k_bar: 86.0
+      h_ch4_298k_bar: 2600.0
+      h_n2_298k_bar: 5800.0
+      delta_h_abs_kj_mol: -15.2
+      tb_k: 515.0
+      tm_k: 224.0
+      pvap_298k_pa: 6.0
+      density_298k_kg_m3: 1200.0
+      reference: "Gui et al. (2011) J. Chem. Thermodyn.; Mantor et al. (1982)"
+
+  - name: "Dimethyl Ether of Triethylene Glycol (Triglyme / Selexol Analog)"
+    short_name: "Triglyme"
+    smiles: "COCCOCCOCCOC"
+    chemical_class: "glycol_ether"
+    regimes: ["liquid_solvent", "host_guest"]
+    experimental:
+      h_co2_298k_bar: 42.0
+      h_ch4_298k_bar: 760.0
+      h_n2_298k_bar: 2500.0
+      delta_h_abs_kj_mol: -16.8
+      tb_k: 489.0
+      tm_k: 228.0
+      pvap_298k_pa: 12.0
+      density_298k_kg_m3: 986.0
+      reference: "Henni et al. (2005) Ind. Eng. Chem. Res.; Selexol DEPG benchmarks"
+
+  - name: "Tetraglyme (Selexol n=4 Component)"
+    short_name: "Tetraglyme"
+    smiles: "COCCOCCOCCOCCOC"
+    chemical_class: "glycol_ether"
+    regimes: ["liquid_solvent"]
+    experimental:
+      h_co2_298k_bar: 36.5
+      h_ch4_298k_bar: 680.0
+      h_n2_298k_bar: 2300.0
+      delta_h_abs_kj_mol: -17.4
+      tb_k: 548.0
+      tm_k: 243.0
+      pvap_298k_pa: 0.1
+      density_298k_kg_m3: 1009.0
+      reference: "Rayer et al. (2012) J. Chem. Eng. Data; Selexol component data"
+
+  - name: "N-Methyl-2-Pyrrolidone (Purisol)"
+    short_name: "NMP"
+    smiles: "CN1CCCC1=O"
+    chemical_class: "cyclic_amide"
+    regimes: ["liquid_solvent", "host_guest"]
+    experimental:
+      h_co2_298k_bar: 71.0
+      h_ch4_298k_bar: 1850.0
+      h_n2_298k_bar: 4900.0
+      delta_h_abs_kj_mol: -16.4
+      tb_k: 475.0
+      tm_k: 249.0
+      pvap_298k_pa: 45.0
+      density_298k_kg_m3: 1028.0
+      reference: "Murrieta-Guevara et al. (1988) Fluid Phase Equilib."
+
+  - name: "Sulfolane (Sulfinol Physical Component)"
+    short_name: "Sulfolane"
+    smiles: "O=S1(=O)CCCC1"
+    chemical_class: "cyclic_sulfone"
+    regimes: ["liquid_solvent", "host_guest"]
+    experimental:
+      h_co2_298k_bar: 105.0
+      h_ch4_298k_bar: 3400.0
+      h_n2_298k_bar: 7200.0
+      delta_h_abs_kj_mol: -15.8
+      tb_k: 558.0
+      tm_k: 300.6
+      pvap_298k_pa: 1.4
+      density_298k_kg_m3: 1261.0
+      reference: "Jou et al. (1990) Fluid Phase Equilib."
+
+  - name: "Dimethyl Carbonate"
+    short_name: "DMC"
+    smiles: "COC(=O)OC"
+    chemical_class: "linear_carbonate"
+    regimes: ["liquid_solvent", "host_guest"]
+    experimental:
+      h_co2_298k_bar: 68.0
+      h_ch4_298k_bar: 1250.0
+      h_n2_298k_bar: 3200.0
+      delta_h_abs_kj_mol: -14.8
+      tb_k: 363.5
+      tm_k: 277.8
+      pvap_298k_pa: 7380.0
+      density_298k_kg_m3: 1069.0
+      reference: "Gui et al. (2010) J. Chem. Eng. Data"
+
+  - name: "Acetone (Small Polar Carbonyl Host Reference)"
+    short_name: "Acetone"
+    smiles: "CC(=O)C"
+    chemical_class: "ketone"
+    regimes: ["host_guest"]
+    experimental:
+      h_co2_298k_bar: 62.0
+      delta_h_abs_kj_mol: -14.2
+      tb_k: 329.2
+      tm_k: 178.5
+      pvap_298k_pa: 30800.0
+      density_298k_kg_m3: 784.0
+      reference: "Raveendran & Wallen (2002) JACS; NIST WebBook"

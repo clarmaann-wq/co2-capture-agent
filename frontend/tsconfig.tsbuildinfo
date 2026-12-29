@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/api/client.ts","./src/components/budgetbar.tsx","./src/components/hypothesistree.tsx","./src/components/moleculeviewer3d.tsx","./src/components/paretochart.tsx","./src/components/saptbreakdown.tsx","./src/components/steeringpanel.tsx"],"version":"5.9.3"}
